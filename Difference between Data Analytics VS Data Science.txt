@@ -1,0 +1,8 @@
+| Data Analytics                                             | Data Science                                                   |
+| ---------------------------------------------------------- | -------------------------------------------------------------- |
+| Focuses on analyzing existing data.                        | Focuses on extracting insights and building predictive models. |
+| Answers: "What happened?" and "Why did it happen?"         | Answers: "What will happen?" and "What should we do?"  |
+| Uses statistics, SQL, Excel, BI tools, dashboards.         | Uses statistics, machine learning, programming, and AI.        |
+| Usually works with structured data.                        | Works with structured and unstructured data.                   |
+| Creates reports and visualizations.                        | Builds prediction and recommendation systems.                  |
+| Less coding required.                                      | More coding and mathematics required.                          |

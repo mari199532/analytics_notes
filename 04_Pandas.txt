@@ -1,0 +1,249 @@
+Pandas -- DataFrame -- Working with Columns:
+
+df.head()
+
+df['total_bill']
+
+o/p:
+
+
+	total_bill
+0	16.99
+1	10.34
+2	21.01
+3	23.68
+4	24.59
+...	...
+239	29.03
+240	27.18
+241	22.67
+242	17.82
+243	18.78
+244 rows × 1 columns
+
+
+dtype: float64
+
+
+type(df['total_bill'])
+
+o/p:
+
+pandas.core.series.Series
+
+
+grab multiple columns:
+
+mycols = ['total_bill','tip']
+
+df[mycols] 
+
+o/p:
+
+
+	total_bill	tip
+0	16.99	1.01
+1	10.34	1.66
+2	21.01	3.50
+3	23.68	3.31
+4	24.59	3.61
+...	...	...
+239	29.03	5.92
+240	27.18	2.00
+241	22.67	2.00
+242	17.82	1.75
+243	18.78	3.00
+244 rows × 2 columns
+
+column with tip percentage:
+
+perfrom oepartions:
+
+df['tip'] + df['total_bill'] 
+
+o/p:
+
+
+	0
+0	18.00
+1	12.00
+2	24.51
+3	26.99
+4	28.20
+...	...
+239	34.95
+240	29.18
+241	24.67
+242	19.57
+243	21.78
+244 rows × 1 columns
+
+
+dtype: float64
+
+
+df['tip'] / df['total_bill'] 
+
+o/p:
+
+
+0
+0	0.059447
+1	0.160542
+2	0.166587
+3	0.139780
+4	0.146808
+...	...
+239	0.203927
+240	0.073584
+241	0.088222
+242	0.098204
+243	0.159744
+244 rows × 1 columns
+
+
+dtype: float64
+
+``
+100 * df['tip'] / df['total_bill'] 
+
+o/p:
+
+
+0
+0	5.944673
+1	16.054159
+2	16.658734
+3	13.978041
+4	14.680765
+...	...
+239	20.392697
+240	7.358352
+241	8.822232
+242	9.820426
+243	15.974441
+244 rows × 1 columns
+
+
+dtype: float64
+
+df['tip_percentage'] = 100 * df['tip'] / df['total_bill'] -- this will create a new column in a dataframe. or if the column name already exist then it will overwrite it.
+
+
+df['tip_percentage'] = 100 * df['tip'] / df['total_bill']
+
+df['tip_percentage']
+
+o/p:
+
+
+tip_percentage
+0	5.944673
+1	16.054159
+2	16.658734
+3	13.978041
+4	14.680765
+...	...
+239	20.392697
+240	7.358352
+241	8.822232
+242	9.820426
+243	15.974441
+244 rows × 1 columns
+
+
+dtype: float64
+
+
+to reduce the number of after floating point we can use 
+numpy universal function along with pandas
+
+
+np.round
+
+
+df['price_per_person'] = np.round(df['total_bill'] / df['size'],2)
+
+df.head()
+
+o/p:
+
+
+	total_bill	tip	sex	smoker	day	time	size	price_per_person	Payer Name	CC Number	Payment ID	tip_percentage
+0	16.99	1.01	Female	No	Sun	Dinner	2	8.49	Christy Cunningham	3560325168603410	Sun2959	5.944673
+1	10.34	1.66	Male	No	Sun	Dinner	3	3.45	Douglas Tucker	4478071379779230	Sun4608	16.054159
+2	21.01	3.50	Male	No	Sun	Dinner	3	7.00	Travis Walters	6011812112971322	Sun4458	16.658734
+3	23.68	3.31	Male	No	Sun	Dinner	2	11.84	Nathaniel Harris	4676137647685994	Sun5260	13.978041
+4	24.59	3.61	Female	No	Sun	Dinner	4	6.15	Tonya Carter	4832732618637221	Sun2251	14.680765
+
+
+removing columns:
+
+df.drop() -- general command for deleting a row or column
+
+df.drop('tip_percentage')
+
+o/p: 
+
+error need to put index otherwise put axis value 
+
+df.drop('tip_percentage',axis=1)
+
+o/p:
+
+
+	total_bill	tip	sex	smoker	day	time	size	price_per_person	Payer Name	CC Number	Payment ID
+0	16.99	1.01	Female	No	Sun	Dinner	2	8.49	Christy Cunningham	3560325168603410	Sun2959
+1	10.34	1.66	Male	No	Sun	Dinner	3	3.45	Douglas Tucker	4478071379779230	Sun4608
+2	21.01	3.50	Male	No	Sun	Dinner	3	7.00	Travis Walters	6011812112971322	Sun4458
+3	23.68	3.31	Male	No	Sun	Dinner	2	11.84	Nathaniel Harris	4676137647685994	Sun5260
+4	24.59	3.61	Female	No	Sun	Dinner	4	6.15	Tonya Carter	4832732618637221	Sun2251
+...	...	...	...	...	...	...	...	...	...	...	...
+239	29.03	5.92	Male	No	Sat	Dinner	3	9.68	Michael Avila	5296068606052842	Sat2657
+240	27.18	2.00	Female	Yes	Sat	Dinner	2	13.59	Monica Sanders	3506806155565404	Sat1766
+241	22.67	2.00	Male	Yes	Sat	Dinner	2	11.34	Keith Wong	6011891618747196	Sat3880
+242	17.82	1.75	Male	No	Sat	Dinner	2	8.91	Dennis Dixon	4375220550950	Sat17
+243	18.78	3.00	Female	No	Thur	Dinner	2	9.39	Michelle Hardin	3511451626698139	Thur672
+244 rows × 11 columns
+
+drop doesn't permanently affect the dataframe 
+
+df.head()
+
+o/p:
+
+
+	total_bill	tip	sex	smoker	day	time	size	price_per_person	Payer Name	CC Number	Payment ID	tip_percentage
+0	16.99	1.01	Female	No	Sun	Dinner	2	8.49	Christy Cunningham	3560325168603410	Sun2959	5.944673
+1	10.34	1.66	Male	No	Sun	Dinner	3	3.45	Douglas Tucker	4478071379779230	Sun4608	16.054159
+2	21.01	3.50	Male	No	Sun	Dinner	3	7.00	Travis Walters	6011812112971322	Sun4458	16.658734
+3	23.68	3.31	Male	No	Sun	Dinner	2	11.84	Nathaniel Harris	4676137647685994	Sun5260	13.978041
+4	24.59	3.61	Female	No	Sun	Dinner	4	6.15	Tonya Carter	4832732618637221	Sun2251	14.680765
+
+
+df = df.drop('tip_percentage',axis=1) ## now the change is permanently
+
+df.head()
+
+o/p:
+
+
+	total_bill	tip	sex	smoker	day	time	size	price_per_person	Payer Name	CC Number	Payment ID
+0	16.99	1.01	Female	No	Sun	Dinner	2	8.49	Christy Cunningham	3560325168603410	Sun2959
+1	10.34	1.66	Male	No	Sun	Dinner	3	3.45	Douglas Tucker	4478071379779230	Sun4608
+2	21.01	3.50	Male	No	Sun	Dinner	3	7.00	Travis Walters	6011812112971322	Sun4458
+3	23.68	3.31	Male	No	Sun	Dinner	2	11.84	Nathaniel Harris	4676137647685994	Sun5260
+4	24.59	3.61	Female	No	Sun	Dinner	4	6.15	Tonya Carter	4832732618637221	Sun2251
+
+
+
+axis = 0 --> is row
+
+axis = 1 --> is column
+
+df.shape()
+
+(244,11)
+
+here index 0 is rows
+index 1 is columns so that's all.

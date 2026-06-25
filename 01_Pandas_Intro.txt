@@ -1,0 +1,228 @@
+Pandas:
+	Analysing data and Organizing Data.
+	
+                        ML PATHWAY
+
+        (Real World)
+             |
+             v
+   +-----------------------+
+   | Collect & Store Data  |
+   +-----------------------+
+             |
+             v
+   +-----------------------+
+   | Clean & Organize Data |
+   +-----------------------+
+             |
+             v
+   +------------------------------+
+   | Exploratory Data Analysis    |
+   +------------------------------+
+             |
+     --------+--------+--------
+     |        |        |
+     v        v        v
++----------+ +---------------+ +----------------+
+|  Report  | | Visualization | | Communication  |
++----------+ +---------------+ +----------------+
+                                   |
+                                   v
+                         +----------------+
+                         | Data Analysis  |
+                         +----------------+
+
+         --> Make Decisions / Answer Key Questions	---> Real World 
+		 
+		 
+
+
+
+
+
+
+Machine Learning model to create a data product:
+
+		 
+                           ML PATHWAY
+
+        (Real World)
+             |
+             v
+   +------------------------+
+   | Collect & Store Data   |
+   +------------------------+
+             |
+             v
+   +------------------------+
+   | Clean & Organize Data  |
+   +------------------------+
+             |
+             v
+   +-------------------------------+
+   | Exploratory Data Analysis     |
+   +-------------------------------+
+             |
+             v
+   +-------------------------------+
+   | Machine Learning Models       |
+   +-------------------------------+
+             |
+             v
+   +-----------------------------+
+   |        Deployment           |
+   |  +-----------------------+  |
+   |  | Service              |  |
+   |  | Dashboard            |  |
+   |  | Application          |  |
+   |  +-----------------------+  |
+   +-----------------------------+
+             |
+             v
+      +------------------+
+      |   Data Product   |
+      +------------------+
+
+   --> Predict Future Outcomes
+   --> Gain Insight on Data
+
+             ^
+             |
+     (Feedback loop to Real World)
+	 
+	 
+	 
+Now we are in the phase of cleaning and Organizing our data.
+
+        (Real World)
+             |
+             v
+   +------------------------+
+   | Collect & Store Data   |
+   +------------------------+
+             |
+             v
+   +------------------------+
+   | Clean & Organize Data  | ------------------|
+   +------------------------+					|
+             |									|
+             v									|--->Pandas 
+   +-------------------------------+			|
+   | Exploratory Data Analysis     | -----------|
+   +-------------------------------+
+
+
+Pandas is a open source library for Data Analysis.
+
+And it uses and extremely powerful table object (DataFrame).
+
+What we can do with Pandas:
+	*Tools for reading and writing data between many formats.
+	*Intelligently grab data based on indexing, logic, subsetting, and more.
+	*Handle missing data.
+	*Adjust and structred data.
+	
+not only can it read things like CSV files or Excel files but it can directly connect to a large SQL database and read write data to that SQL database.
+
+we can read HTML tables directly of a website.
+
+Topics In Pandas:
+	* series and DataFrames
+	* Donditional Filtering and useful methods
+	* Missing Data
+	* Group By Operations
+	* Combining DataFrames
+	* Text Methods and Time Methods
+	* Inputs and Outputs
+	
+Pandas Documentation:	
+	
+https://pandas.pydata.org/docs/
+
+Pandas -- Series:
+	*A series is a data structure in Pandas that holds an array of    
+     information along with a named index.
+	*The Named index differentiates this from a simple NumPy array.
+	*Formal Definition: One - Dimensional ndarray with axis lables.
+	
+	Numpy Array has numeric index 
+	
+	index	Data
+	0		1995
+	1		1998
+	2		2000
+
+
+	Pandas series adds on a labeled index
+	
+	labeled Index 	Data
+		USA			1995	
+	CANADA			1998
+	INDIA			2000
+	
+pandas series essentially adds on a labeled index that can be strings, or names.
+
+we can easily grab data based on the labeled Index.
+
+Data is still numerically organized in Pandas we can grab them by numeric index or labeled Index.
+
+Numeric	Index	labeled Index 	Data
+	0				USA			1995	
+	1				CANADA		1998
+	2				INDIA		2000
+
+
+import numpy as np
+
+import pandas as pd 
+
+myindex = ['USA','Canada','Mexico']
+
+mydata = [1776,1867,1821]
+
+myser = pd.series(data=mydata)
+
+myser 
+
+o/p:
+
+0		1776
+1		1867
+2		1821
+dtype: int64
+
+type(myser)
+o/p:
+pandas.core.series.Series 
+
+myser = pd.series(data=mydata,index=myindex)
+
+USA		1776
+CANADA	1867
+Mexico  1821
+dtype:  int64 
+
+myser[0]
+1776
+
+myser['USA']
+1776
+
+myser = pd.series(mydata,myindex)
+
+USA		1776
+CANADA	1867
+Mexico  1821
+dtype:  int64 
+
+Create Dictionary:
+
+ages = {"sam":5,"Frank":10,"Spike":7}
+pd.Series(ages)
+o/p:
+sam		5
+Frank	10
+Spike	7
+
+dtype: int64
+

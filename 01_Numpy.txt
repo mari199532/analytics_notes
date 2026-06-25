@@ -1,0 +1,495 @@
+Numpy
+
+The first python data science library we will learn about is Numpy
+
+almost every data science library we learn about in this course is built using Numpy.
+
+The scikit learn, seaborn , matplotlib is actually all built off the base of NumPy.
+
+Understand Numpy
+create arrays with Numpy
+Retrieve information from a Numpy array through slicing and indexing.
+learn basic Numpy operations
+
+What is NumPy 
+	*Python library for creating N-dimensional arrays. (1D, 2D,3D,4D, etc )
+	*Ability to quickly broadcast functions.
+	*built-in linear algebra, statistical distribution, trigonometric, and 
+   	 random number capabilities.
+	
+while Numpy structures look similar to standard python lists, they're actually much more efficient. even with a nested python list.
+
+Key to all of this is the broadcasting capabilities are also extremely useful for quickly applying functions to our data sets very quickly.
+
+How to create arrays with Numpy:
+	
+	How to create numpy arrays 
+		*Transforming Standard list to an NumPy array.
+		*variety of Built-in functions
+		*able to Generating random data in whatever shape we want using NumPy. 
+		
+
+import numpy as np
+
+np.(hit tab) a list of import calls or functions or classes are available for us within NumPY 
+
+
+mylist = [1,2,3]
+
+type(mylist)
+list
+
+np.array(mylist)
+array([1,2,3])
+
+mylist
+[1,2,3]
+
+myarr = np.array(mylist)
+
+myarr 
+array([1,2,3])
+
+type(myarr)
+numpy.ndarray
+
+my_matrix =[[1,2,3],[4,5,6],[7,8,9]]
+
+my_matrix
+[[1,2,3],[4,5,6],[7,8,9]]
+
+
+np.array(my_matrix)
+o/p:
+array([[1, 2, 3],
+       [4, 5, 6],
+       [7, 8, 9]])
+
+
+notice that numpy already has fundamental to it, this idea that this is two dimensional, that is actually three rows by three columns, 
+
+and that's gonna be a key idea of NumPy and using it to actually manipulate and have capabilities and functions apply to two dimensional datasets.
+
+Typically we actually just won't be using or casting python standard lists into an NumPy array.
+
+instead we'll be using built-in functions and built-in methods with NumPy 
+
+arange - is equivalent to python built in range function.
+
+np.arange(start,stop,step)
+
+np.arange(0,10)
+o/p:
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+
+here 0 included and 10 - exclude so we get o to 9 
+
+np.arange(0,10,2)
+
+array([0, 2, 4, 6, 8])
+
+np.arange(0,101,2)
+
+o/p:
+
+array([  0,   2,   4,   6,   8,  10,  12,  14,  16,  18,  20,  22,  24,
+        26,  28,  30,  32,  34,  36,  38,  40,  42,  44,  46,  48,  50,
+        52,  54,  56,  58,  60,  62,  64,  66,  68,  70,  72,  74,  76,
+        78,  80,  82,  84,  86,  88,  90,  92,  94,  96,  98, 100])
+
+np.arange(0,101,20)
+
+o/p:
+
+array([  0,  20,  40,  60,  80, 100])
+
+
+we will create large array of zeros and ones when dealing with realistic datasets.
+
+we can do this by 
+
+np.zeros(5)
+
+o/p:
+
+array([0., 0., 0., 0., 0.])
+
+it product one dimensional vector of zeros.
+
+note that these zeros are actually floating point numbers by default numpy often return back things as floating point numbers in order to preserve some sort of precision.
+
+0. -->the . dot indicating it's floating point number.
+
+now, if we want this to be a two dimensional array, we would say 
+
+np.zeros((5,5)) -- for 2D we would pass it as tuple(a,b) - a -> rows b->columns
+
+np.zeros((5,5))
+o/p:
+array([[0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0.]])
+
+np.zeros((2,5))
+o/p:
+array([[0., 0., 0., 0., 0.],
+       [0., 0., 0., 0., 0.]])
+
+this idea of shapes being defined by the number of rows first and then the number of columns second.
+that's we will use all the time especially in pandas in two dimensional data set.
+
+np.ones((4,4))
+
+o/p:
+
+array([[1., 1., 1., 1.],
+       [1., 1., 1., 1.],
+       [1., 1., 1., 1.],
+       [1., 1., 1., 1.]])
+
+np.ones(6)
+
+array([1., 1., 1., 1., 1., 1.])
+
+---------------------------------------
+
+create numpy array is "linspace" function:
+
+and this func does it returns "evenly spaced numbers" over a specific interval.
+
+"""np.arange and np.linspace are different"""
+
+it takes starting point,stopping point,num-->how many numbers do we want between this start and this stop?
+(start,stop,how many numbers want)
+
+np.linspace(0,10,3) -- 0,5,10 
+
+o/p:
+
+array([ 0.,  5., 10.])
+
+np.linspace(0,10,4)
+
+o/p:
+
+array([ 0., 3.33333333,6.66666667, 10. ])
+
+np.linspace(0,10,5)
+
+array([ 0. ,  2.5,  5. ,  7.5, 10. ])
+
+np.linspace(0,10,11)
+
+o/p:
+
+array([ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.,  9., 10.])
+
+np.linspace(0,5,21)
+
+array([0.  , 0.25, 0.5 , 0.75, 1.  , 1.25, 1.5 , 1.75, 2.  , 2.25, 2.5 ,
+       2.75, 3.  , 3.25, 3.5 , 3.75, 4.  , 4.25, 4.5 , 4.75, 5.  ])
+
+
+create eye function which creates an identity matrix.
+
+identity matrix is a big part of linear algebra.
+
+np.eye(5) -- always pass single numbers because an identity matrix is always 
+knows as square matrix.
+
+and it has the same number of columns and same number of rows. and it's just a one along the diagonal.
+
+
+np.eye(5)
+
+o/p:
+
+array([[1., 0., 0., 0., 0.],
+       [0., 1., 0., 0., 0.],
+       [0., 0., 1., 0., 0.],
+       [0., 0., 0., 1., 0.],
+       [0., 0., 0., 0., 1.]])
+
+
+---------------------------
+
+create random distribution of data.
+
+There's a lots of different distributions to choose from, 
+so we'll be covering a few functions here.
+
+
+NumPy comes with its own full random library.
+
+np.random.(hit tab) --> there's ton of built-in functions and classes reflecting lots of different effects you can use for random data.
+
+
+np.random.rand() -- given shape and populate it with uniform distribution.
+
+np.random.rand(1)
+o/p:
+array([0.11242691])
+
+every time we run it will give back different number between o and 1 
+
+
+np.random.rand(5,6)
+
+o/p:
+
+array([[0.29054026, 0.96808692, 0.15060736, 0.60664194, 0.89815592,
+        0.62464923],
+       [0.31143876, 0.06040094, 0.41394356, 0.12037461, 0.34434786,
+        0.83040036],
+       [0.34941583, 0.63441915, 0.42441157, 0.49118886, 0.31544946,
+        0.01581471],
+       [0.8861305 , 0.01106584, 0.92858724, 0.02277396, 0.71874012,
+        0.51960906],
+       [0.46801263, 0.07625705, 0.44020703, 0.26058083, 0.82307543,
+        0.47816454]])
+
+np.random.rand(5,2)
+
+o/p:
+
+array([[0.70476442, 0.65552501],
+       [0.07184103, 0.00752271],
+       [0.36076678, 0.71978559],
+       [0.35200483, 0.5889459 ],
+       [0.64366884, 0.00118476]])
+	   
+same likelihood of being returned.
+
+
+things happen to fall under a normal distribution so a simplifed version.
+
+standard normal distribution:
+
+the mean is zero and the variance is 1.
+
+                    ^
+                    |   (Peak / Mean = 0)
+                    |        x̄
+                    |       / \
+                    |      /   \
+                    |     /     \
+                    |    /       \
+                    |   /         \
+                    |  /           \
+--------------------|--------------------> Values
+        -3σ   -2σ   -1σ   0   +1σ   +2σ   +3σ
+
+        |     |     |     |     |     |     |
+       0.1%  2.3% 15.9% 50%  84.1% 97.7% 99.9%
+	   
+	   
+	   
+	                   Normal Distribution (Bell Curve)
+
+                         *
+                       *   *
+                     *       *
+                   *           *
+                 *               *
+               *                   *
+-------------*---------------------*-------------
+         -3σ   -2σ   -1σ    0    +1σ   +2σ   +3σ
+
+Percent of data:
+-3σ to +3σ  → 99.7%
+-2σ to +2σ  → 95%
+-1σ to +1σ  → 68%
+
+Mean (center) = 0
+
+Standard Deviations:
+-1σ → slightly below average
++1σ → slightly above average
+
+-2σ → far below
++2σ → far above
+
+-3σ → extreme low
++3σ → extreme high
+
+
+        Most values are here
+             ↓↓↓
+        -1σ    0    +1σ
+         |-----|-----|
+             68%
+
+        Wider range:
+       -2σ         +2σ
+        |-----------|
+             95%
+			 
+			 
+np.random.randn(10)
+o/p:
+array([-1.32567444, -0.14967413,  0.65654002, -0.14591365, -0.87527031,
+       -1.02332338, -0.25272577, -0.66034813,  0.85557979, -0.30117667])
+
+
+np.random.randn(2,3)  
+o/p:
+array([[ 1.00488247, -0.89376038, -0.48456855],
+       [ 1.10160332, -0.70842483,  0.06749759]])
+
+
+randint -- returns random integer
+
+np.random.randint(0,100,5)
+ 
+o/p:
+
+array([73, 15, 58, 65, 91])
+
+np.random.randint(0,101,(4,5)) -- return o to 100 with 4 rows and 5 columns 
+
+o/p:
+
+array([[22, 62, 79, 53,  0],
+       [39, 60, 42, 83, 77],
+       [50,  5, 82, 16, 10],
+       [20, 45, 74, 53, 65]])
+
+
+very useful to actually set a seed.
+and the seed is used to set a random state so that the random result can actually be reproduced.
+
+we're choosing an "arbitrary seed number" so that we get particular set of random numbers.
+
+by default the arbitrary number is 42
+
+np.random.seed(42)
+np.random.rand(4)
+o/p:
+array([0.37454012, 0.95071431, 0.73199394, 0.59865848])
+
+so along with the notebook in the same cell, go ahead and set a seed value of 42.and in the same cell, ask for four random numbers between 0 and 1 
+
+the seed allow us to do is set a particular set of random numbers. 
+
+this is going to be really important for being able to repeat random distribution in order to test different models on them or test different visualization methods.
+
+if we don't have a seed in the same cell and we can get differnet values each time.
+
+
+Ofte used attributes and methods perfrom in a Numpy array:
+
+arr = np.arange(0,25)
+
+arr
+o/p:
+array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16,
+       17, 18, 19, 20, 21, 22, 23, 24])
+
+arr.reshape(5,5)
+
+o/p:
+array([[ 0,  1,  2,  3,  4],
+       [ 5,  6,  7,  8,  9],
+       [10, 11, 12, 13, 14],
+       [15, 16, 17, 18, 19],
+       [20, 21, 22, 23, 24]])
+
+
+arr.reshape(5,4)
+
+o/p:
+value error : cannot reshpae array of size 25 into shape (5,4) -- 20 elements we need 25 elements -- not fit.
+
+
+ranarr = np.random.randint(0,101,10)
+
+o/p:
+
+array([37, 53, 67, 72, 21, 74, 97,  1, 37,  1])
+
+ranarr.max()
+o/p:
+97
+
+ranarr.min()
+o/p:
+1
+
+index location of elements:
+
+ranarr.argmax()
+o/p
+6
+
+ranarr.argmin()
+o/p
+7
+
+ranarr.dtype
+o/p:
+dtype('int32')
+
+shape is also an attribute of an existing array.
+
+arr.shape -- it is attribute not method call 
+o/p
+(25,)
+
+arr = arr.reshape(5,5)
+
+o/p 
+
+array([[ 0,  1,  2,  3,  4],
+       [ 5,  6,  7,  8,  9],
+       [10, 11, 12, 13, 14],
+       [15, 16, 17, 18, 19],
+       [20, 21, 22, 23, 24]])
+	  
+arr.shape 
+o/p
+(5,5)
+
+
+arr.reshape(25,1)
+o/p:
+array([[ 0],
+       [ 1],
+       [ 2],
+       [ 3],
+       [ 4],
+       [ 5],
+       [ 6],
+       [ 7],
+       [ 8],
+       [ 9],
+       [10],
+       [11],
+       [12],
+       [13],
+       [14],
+       [15],
+       [16],
+       [17],
+       [18],
+       [19],
+       [20],
+       [21],
+       [22],
+       [23],
+       [24]])
+
+arr.reshape(25,1) 
+o/p:
+
+array([[ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15,
+        16, 17, 18, 19, 20, 21, 22, 23, 24]])
+
+-- it is a 2D array one row consisting of 25 columns.
+
+
+
+
+
+

@@ -1,0 +1,249 @@
+SEABORN - IMPORTANT NOTES
+=========================
+
+1. WHAT IS SEABORN?
+-------------------
+• Statistical data visualization library for Python.
+• Built directly on top of Matplotlib.
+• Works seamlessly with Pandas DataFrames.
+• Simpler one-line syntax than Matplotlib.
+• Faster for creating common statistical plots.
+
+Example:
+    sns.scatterplot(x='salary', y='sales', data=df)
+
+2. MATPLOTLIB VS SEABORN
+------------------------
+Matplotlib:
+• More customization
+• More code
+
+Seaborn:
+• Easier syntax
+• Faster visualization
+• Less customization
+• Still supports Matplotlib styling
+
+3. MAIN SEABORN PLOT CATEGORIES
+-------------------------------
+1. Scatter Plots
+2. Distribution Plots
+3. Categorical Plots
+4. Comparison Plots
+5. Grids
+6. Matrix Plots
+
+==================================================
+SCATTER PLOTS
+==================================================
+
+Purpose:
+• Show relationship between two continuous variables.
+
+Examples of Continuous Variables:
+• Age
+• Height
+• Salary
+• Temperature
+• Price
+
+Used For:
+• Correlation analysis
+• Trend detection
+• Relationship discovery
+
+Example:
+    sns.scatterplot(x='salary', y='sales', data=df)
+
+==================================================
+DISTRIBUTION PLOTS
+==================================================
+
+Purpose:
+• Analyze distribution of a single continuous variable.
+
+Types:
+
+1. Rug Plot
+-----------
+• Tick mark for every data value.
+• Simple distribution visualization.
+
+2. Histogram
+------------
+• Groups values into bins.
+• Shows frequency/count of values.
+• Number of bins affects detail level.
+
+3. KDE Plot
+-----------
+KDE = Kernel Density Estimation
+
+• Smooth probability density curve.
+• Estimates data distribution.
+• Alternative to histogram.
+
+Key Point:
+• Histogram = Discrete bins
+• KDE = Smooth distribution curve
+
+==================================================
+CATEGORICAL PLOTS
+==================================================
+
+Purpose:
+• Compare statistics across categories.
+
+A) Statistical Estimation Plots
+-------------------------------
+
+1. countplot()
+• Counts rows in each category.
+
+Example:
+• Employees per department
+• Students per education level
+
+2. barplot()
+• Displays a statistical metric per category.
+• Commonly shows mean values.
+
+Important:
+• Bar plots can sometimes be misleading.
+• Use proper labels and explanations.
+
+==================================================
+DISTRIBUTION WITHIN CATEGORIES
+==================================================
+
+1. Boxplot
+----------
+Displays:
+• Median
+• Quartiles
+• IQR
+• Outliers
+
+Important Terms:
+
+Q1 = 25th percentile
+Q2 = Median (50th percentile)
+Q3 = 75th percentile
+
+IQR = Q3 - Q1
+
+Whiskers:
+• Extend to 1.5 × IQR
+
+Outliers:
+• Points outside whiskers
+
+Why Important?
+• Quickly summarizes distribution.
+
+2. Violin Plot
+--------------
+• Boxplot + KDE distribution.
+• Shows data density.
+• Useful for comparing distributions.
+
+3. Swarm Plot
+-------------
+• Displays individual data points.
+• Good for small datasets.
+
+4. Boxen Plot
+-------------
+• Advanced version of boxplot.
+• Uses multiple quantiles.
+• Less commonly used.
+
+==================================================
+COMPARISON PLOTS
+==================================================
+
+Purpose:
+• Compare multiple variables simultaneously.
+
+1. jointplot()
+--------------
+Combines:
+• Scatterplot
+• Histograms
+• KDE or Hex plots
+
+Useful For:
+• Relationship + distribution analysis
+
+2. pairplot()
+-------------
+• Compares all numeric columns.
+• Creates:
+  - Histograms
+  - Scatterplots
+
+Warning:
+• Can be CPU and RAM intensive.
+• Filter columns before using.
+
+==================================================
+SEABORN GRIDS
+==================================================
+
+Purpose:
+• Automatically create subplot grids.
+
+Benefits:
+• Organizes plots by categories.
+• Supports advanced customization.
+• Foundation for many Seaborn visualizations.
+
+==================================================
+MATRIX PLOTS
+==================================================
+
+1. heatmap()
+------------
+• Uses colors to represent values.
+• Visual equivalent of a pivot table.
+
+Best Practice:
+• Use when values share the same units.
+
+2. clustermap()
+---------------
+• Heatmap + hierarchical clustering.
+• Automatically groups similar data.
+
+==================================================
+INTERVIEW / EXAM REVISION
+==================================================
+
+• Seaborn is built on top of Matplotlib.
+• Designed for statistical visualization.
+• Works best with Pandas DataFrames.
+• scatterplot() -> Relationship between two continuous variables.
+• histogram -> Frequency distribution.
+• KDE -> Smoothed probability distribution.
+• countplot() -> Count categories.
+• barplot() -> Statistical metric per category.
+• boxplot() -> Quartiles, median, outliers.
+• violinplot() -> KDE-based distribution comparison.
+• swarmplot() -> Individual data points.
+• jointplot() -> Relationship + distributions.
+• pairplot() -> Compare all numerical columns.
+• heatmap() -> Color-based matrix visualization.
+• clustermap() -> Heatmap with clustering.
+
+MOST IMPORTANT PLOTS TO REMEMBER
+--------------------------------
+1. scatterplot()
+2. histogram
+3. KDE plot
+4. countplot()
+5. barplot()
+6. boxplot()
+7. violinplot()
+8. jointplot()
+9. pairplot()
+10. heatmap()

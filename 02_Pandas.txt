@@ -1,0 +1,129 @@
+Pandas:
+
+# Imaginary Sales Data for 1st and 2nd Quarters for Global Company
+q1 = {'Japan': 80, 'China': 450, 'India': 200, 'USA': 250}
+q2 = {'Brazil': 100,'China': 500, 'India': 210,'USA': 260}
+
+convert to pandas series:
+
+sales_q1 = pd.Series(q1)
+
+sales_q2 = pd.Series(q2)
+
+sales_q1
+
+o/p:
+
+Japan     80
+China    450
+India    200
+USA      250
+dtype: int64
+
+sales_q2
+
+o/p:
+
+Brazil	100
+China	500
+India	210
+USA	260
+
+dtype: int64
+
+sales_q1['Japan']
+80
+
+sales_q1[0]
+80
+
+
+sales.q1.keys()
+Index(['Japan', 'China', 'India', 'USA'], dtype='object')
+
+[1,2] * 2
+o/p:
+[1,2,1,2]
+
+np.array([1,2]) * 2
+o/p:
+array([2,4])
+
+sales_q1 * 2
+
+Japan	160
+China	900
+India	400
+USA	500
+
+dtype: int64
+
+sales_q1 / 100
+
+o/p:
+      Japan
+      0.8
+      China
+      4.5
+      India
+      2.0
+      USA
+      2.5
+dtype: float64
+
+we can broadcast this kind of operations
+
+sales_q1
+
+o/p:
+
+Japan	80
+China	450
+India	200
+USA	250
+
+dtype: int64
+
+sales_q2
+
+o/p:
+
+Brazil	100
+China	500
+India	210
+USA	260
+
+dtype: int64
+
+sales_q1 + sales_q2
+
+o/p:
+
+Brazil	NaN
+China	950.0
+India	410.0
+Japan	NaN
+USA	510.0
+
+dtype: float64
+
+
+fisrt_half = sales_q1.add(sales_q2,fill_value=0)
+
+o/p:
+
+Brazil	100.0
+China	950.0
+India	410.0
+Japan	80.0
+USA	510.0
+
+dtype: float64
+
+when we do numeric operation with any objects within pandas it will convert them into floating point numbers.
+
+sales_q1.dtype
+dtype('int64')
+
+fisrt_half.dtype
+dtype('float64')

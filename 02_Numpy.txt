@@ -1,0 +1,174 @@
+Numpy Indexing and Selection
+
+Indexing and Selection
+	Grabbing Single Elements
+	Grabbing a slice of elements 
+	Broadcasting selections
+	Indexing and selection in 2-Dimensions
+	conditional Selection
+
+import numpy as np
+
+arr = np.arange(0,10)
+
+arr 
+
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+
+
+arr[8]
+
+8
+
+arr[1:5]
+o/p 
+array([1, 2, 3, 4])
+
+arr[0:5]
+array([0,1, 2, 3, 4])
+
+arr[:5]
+array([0,1, 2, 3, 4])
+
+arr[5:]
+array([5, 6, 7, 8, 9])
+
+Numpy array is differ from normal python list because of this ability to broadcast 
+
+with list in normal python we can only reassign parts of the list with new parts of the same shape and size.
+
+and then you would also need then possibly reassign this to a new variable.
+
+Numpy, we can actually broadcast a single value across a larger set of values.
+
+arr[0:5] = 100
+
+if we check again ...
+
+
+arr 
+o/p:
+array([100, 100, 100, 100, 100,   5,   6,   7,   8,   9])
+
+this is the broadcasting reassignment 
+
+arr = np.arange(0,11)
+
+arr 
+
+o/p:
+
+array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
+
+slice_of_arr = arr[0:5]
+
+slice_of_arr
+
+array([0,  1,  2,  3,  4])
+
+slice_of_arr[:] = 99 -- : represents from beginning to end 
+
+slice_of_arr
+
+array([99,99,99,99,99])
+
+arr 
+
+array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
+
+if we want to backup one array and then we can do the .copy()
+
+arr_copy = arr.copy()
+
+arr_copy[:] = 100
+
+arr_copy
+
+o/p:
+array([100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100])
+
+
+original array and the copied array 
+
+we can do processes in the copied array original array remains same 
+
+
+Indexing on 2D arrays or matrices:
+
+arr_2d = np.array([5,10,15],[20,25,30],[35,40,45])
+
+arr_2d 
+
+o/p:
+
+array([[ 5, 10, 15],
+       [20, 25, 30],
+       [35, 40, 45]])
+
+
+arr_2d.shape
+o/p:
+(3,3)
+
+arr_2d[0]
+o/p:
+array([[ 5, 10, 15])
+
+arr_2d[1]
+o/p:
+array([[ 20, 25, 30]
+
+to get single element value 
+
+arr_2d[1][1]
+o/p:
+np.int32(25)
+
+
+arr_2d[1,1]
+o/p:
+np.int32(25)
+
+arr_2d[0,1]
+o/p:
+np.int32(10)
+
+arr_2d[:2,1:] -- here we selected the row index 0 and 1 and in col index 1 to end 
+
+
+arr_2d[:2,1:]
+o/p:
+array([[10, 15],
+       [25, 30]])
+
+ 
+conditional selection:
+
+arr = np.arange(1,11)
+
+arr
+
+array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
+
+
+arr > 4
+array([False, False, False, False,  True,  True,  True,  True,  True,
+        True])
+
+bool_arr = arr > 4
+
+bool_arr
+
+o/p:
+array([False, False, False, False,  True,  True,  True,  True,  True,
+        True])
+		
+arr[bool_arr] -- passing bool_arg in my original array 
+
+array([5,  6,  7,  8,  9, 10])
+
+	
+arr[arr>4]	-- it will output as in original array give elements greater than 4 -- we will use this lot in pandas 
+
+array([5,  6,  7,  8,  9, 10])
+

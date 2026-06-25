@@ -1,0 +1,134 @@
+MATPLOTLIB - IMPORTANT NOTES
+============================
+
+1. OVERVIEW
+-----------
+• Matplotlib is one of the most popular Python data visualization libraries.
+• Known as the "Grandfather" of Python plotting libraries.
+• Libraries such as Pandas visualization and Seaborn are built on top of Matplotlib.
+• Inspired by MATLAB plotting functions.
+• Supports almost every type of plot and extensive customization.
+
+2. WHY LEARN MATPLOTLIB?
+------------------------
+• Visualizes trends, patterns, and relationships in data.
+• Foundation for learning Seaborn and other visualization tools.
+• Allows both quick plotting and advanced customization.
+
+3. TWO APPROACHES IN MATPLOTLIB
+-------------------------------
+A) Functional Method
+   - Simple plotting using:
+     plt.plot(x, y)
+
+B) Object-Oriented (OOP) Method
+   - More flexible and professional.
+   - Uses Figure and Axes objects.
+   - Recommended for complex visualizations.
+
+4. BASIC PLOTTING
+-----------------
+Example:
+    plt.plot(x, y)
+
+Use Cases:
+• Quick visualization of relationships.
+• Exploratory data analysis.
+
+Note:
+• In Python scripts (.py), use:
+      plt.show()
+  to display plots.
+
+5. FIGURE OBJECT
+----------------
+Create a Figure:
+
+    fig = plt.figure()
+
+Purpose:
+• Acts as a blank canvas.
+• Holds one or more Axes objects.
+
+Custom Figure Size:
+
+    plt.figure(figsize=(10,10))
+
+6. AXES OBJECT
+--------------
+Add Axes to a Figure:
+
+    ax = fig.add_axes([left, bottom, width, height])
+
+Parameters:
+• left   -> x-position
+• bottom -> y-position
+• width  -> width of axes
+• height -> height of axes
+
+Example:
+
+    fig = plt.figure()
+    ax = fig.add_axes([0,0,1,1])
+    ax.plot(x,y)
+
+Advantages:
+• Precise control over plot position and size.
+• Multiple axes can be added to a single figure.
+
+7. SUBPLOTS
+-----------
+Create multiple plots easily:
+
+    fig, axes = plt.subplots()
+
+Examples:
+
+    fig, axes = plt.subplots(nrows=1, ncols=2)
+
+    fig, axes = plt.subplots(nrows=2, ncols=2)
+
+Returns:
+• fig  -> Entire figure canvas
+• axes -> NumPy array of axes objects
+
+Benefits:
+• Simplifies side-by-side plot creation.
+• Automatic alignment of plots.
+
+8. STYLING FEATURES
+-------------------
+Matplotlib supports extensive customization:
+
+• Legends
+• Colors
+• Line Widths
+• Line Styles
+• Markers
+• Marker Size
+• Marker Colors
+• Marker Edge Styles
+
+9. KEY LEARNING OBJECTIVES
+--------------------------
+• Plot mathematical relationships (e.g., y = 2x).
+• Plot raw data points.
+• Create and customize figures.
+• Work with multiple subplots.
+• Apply professional styling.
+
+10. BEST PRACTICES
+------------------
+• Use plt.plot() for quick visualizations.
+• Use OOP (Figure + Axes) for production-quality charts.
+• Use plt.subplots() for multiple plots.
+• Refer to official documentation instead of memorizing commands.
+
+1. plt.plot() -> Basic plotting function.
+2. plt.figure() -> Creates a Figure canvas.
+3. fig.add_axes() -> Adds Axes manually.
+4. plt.subplots() -> Creates Figure + Axes automatically.
+5. Figure = Entire canvas.
+6. Axes = Actual plotting area.
+7. OOP approach = Recommended for advanced plotting.
+8. Seaborn is built on top of Matplotlib.
